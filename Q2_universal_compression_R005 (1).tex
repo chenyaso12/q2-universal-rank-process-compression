@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ism}{\preceq_{\rm ism}}
+\newcommand{\icx}{\preceq_{\rm icx}}
+\newcommand{\ind}{\mathbf 1}
+\title{Universal Rank-Process Compression under Opposite-Pair Sampling}
+\author{pengcheng chen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish an increasing supermodular comparison for the entire prefix matching-rank process in a capacitated bipartite allocation model. The comparison holds when ambiguous demands are assigned by independent opposite choices on fixed pairs, for arbitrary positive integer capacities, and hence for fixed-data mixtures of these laws, uniform half-subset sampling, and independent fair choices. The proof works in a larger class of persistent matroid rank chains. A deletion--contraction induction reduces to a configuration in which each pair has a persistent coloop and a partner that remains a loop up to the first highest threshold. We assign distinct target cardinality layers and then use a matroid completion pool and Hall's theorem to construct a coordinatewise dominating injection on the highest-threshold success set. The argument is entirely analytic and implies increasing convex order of optimal nonnegative vertex-weighted matching values.
+\end{abstract}
+
+\section{Model and main theorem}
+Let $U$ be a finite demand set in a bipartite graph with integer-capacitated resources. A matching uses each demand at most once and each resource at most its capacity. Fix two resources $x,y$ of capacities $1\le b\le d$, all other realized edges, and pairwise disjoint sets $A,B,J,C\subseteq U$. Write $\Omega=A\cup B\cup J\cup C$. For a random $Z\subseteq C$ set
+\begin{equation}\label{eq:model}
+ X=A\cup J\cup Z,\quad Y=B\cup J\cup(C\setminus Z),\qquad
+ X'=A\cup B\cup J\cup Z,\quad Y'=J\cup(C\setminus Z).
+\end{equation}
+These are the neighborhoods before and after transferring the exclusive set $B$ from the larger to the smaller resource. The opposite-pair law partitions $C$ into fixed two-element groups and independently chooses one member of each group, fairly, to belong to $Z$.
+
+For a chain $U_1\subseteq\cdots\subseteq U_n\subseteq U$, let $R_i$ and $R'_i$ be the maximum numbers of matched demands in $U_i$. On a product lattice, $F$ is increasing if coordinatewise order implies function order, and supermodular if $F(v)+F(w)\le F(v\wedge w)+F(v\vee w)$. We write $V\ism W$ when $\E F(V)\le\E F(W)$ for every increasing supermodular $F$.
+\begin{theorem}\label{thm:main}
+For every pair of positive integer capacities $b\le d$ and every fixed data set in \eqref{eq:model}, under the opposite-pair law,
+\[
+(R'_1,\ldots,R'_n)\ism(R_1,\ldots,R_n).
+\]
+The assertion also holds under every mixture of opposite-pair laws with the same fixed data, under uniform sampling of half of an even-sized $C$, and under independent fair choices of all members of $C$. For nonnegative demand weights, the optimum vertex-weighted matching values satisfy $W'\icx W$, where the order tests increasing convex functions.
+\end{theorem}
+
+The starting point is the unit-capacity matching switch of Kahn and Kenney \cite[Lemma 7.4 and Corollary 7.5]{KK23}, proved by coupling in the proof of Claims 9.1 and 9.2. Their later variant \cite[Lemma 7.1 and Corollary 9.2]{KK} allows independent uniform samples of prescribed sizes from the individual neighborhoods. Corollary 9.4 of \cite{KK} also treats the intersection of a sampled graph with a prescribed subgraph under simultaneous switching, by conditioning on the retained row counts. The discussion following Lemma 7.1 in \cite{KK} refers readers to Kenney\'s dissertation \cite{KenneyThesis}; this bibliographic pointer is taken from \cite{KK}, and the dissertation itself is not used in the proof below. These comparisons concern a perfect-matching event. The present theorem addresses arbitrary integer capacities, the entire prefix rank process, and independent opposite choices on fixed pairs. In the unit-capacity independent-row setting, the uniform-row corollary below recovers their perfect-matching comparison. The language of supermodular order is standard; see \cite{MS}. We use matroid rank functions and quotients (cf. \cite{Oxley,BCN}), but prove the rank-envelope and injection statements that we need. No assertion about a general strongly Rayleigh law is made.
+
+\section{The abstract rank-chain problem}
+Throughout, $q_1,\ldots,q_n$ are matroid ranks on a common finite ground set $\Omega$ as in \eqref{eq:model}. Assume persistence of all marginal increments:
+\begin{equation}\label{eq:persist}
+ q_i(D+e)-q_i(D)\le q_j(D+e)-q_j(D)
+ \quad(i\le j,\ e\notin D).
+\end{equation}
+Here and below $D+E$ denotes union, also for singleton elements. In standard terminology the corresponding matroids form a quotient chain, allowing repeated ranks. Let $k_i=q_i(\Omega)$, let $\delta\ge0$ be an integer, and let $h_i$ be integers. Set $H=\max_i h_i$ and $g=H-\delta$. Consider
+\begin{equation}\label{eq:event}
+ I_i=\ind\{q_i(X)\ge h_i-\delta,\ q_i(Y)\ge h_i\},\qquad
+ I'_i=\ind\{q_i(X')\ge h_i-\delta,\ q_i(Y')\ge h_i\}.
+\end{equation}
+\begin{theorem}[Persistent rank-chain comparison]\label{thm:abstract}
+Assume \eqref{eq:persist} and the opposite-pair law. If
+\begin{equation}\label{eq:slack}
+ k_i\ge h_i+g-1\quad\text{for all }i,
+\end{equation}
+then $I'\ism I$. There is no bound on $H$, $g$, or the length of the chain.
+\end{theorem}
+We use the following elementary consequences of \eqref{eq:persist}:
+\begin{equation}\label{eq:growth}
+ 0\le q_j(D)-q_i(D)\le k_j-k_i\quad(i\le j).
+\end{equation}
+The first inequality is obtained by adding elements of $D$ from the empty set; the second by adding the complementary elements from $D$ to $\Omega$. Common contractions and deletions preserve persistence: in a contraction by $K$, each surviving marginal is the old marginal with base $D\cup K$; deletion merely restricts the admissible bases. In particular, a nonloop (an element of singleton rank one) stays a nonloop, and a coloop (an element whose deletion lowers the total rank by one) stays a coloop as the index increases. These facts follow by applying \eqref{eq:persist} to $D=\varnothing$ and $D=\Omega-e$, respectively.
+
+\subsection{Two preparatory comparisons}
+\begin{lemma}[Rank envelope]\label{lem:envelope}
+If $p_i$ are persistent matroid ranks on $E$ and $c_i\ge0$ are integers, then
+\[
+ p_*(V)=\min\{|V|,\ \min_i(p_i(V)+c_i)\}
+\]
+is a matroid rank.
+\end{lemma}
+\begin{proof}
+The function is normalized, monotone, integer-valued and at most $|V|$. For $i\le j$, persistence and diminishing returns, summed over elements of $S\setminus T$, give
+\[
+ p_j(S)-p_j(S\cap T)\ge p_i(S\cup T)-p_i(T).
+\]
+Include the free rank $|V|$ as the last rank with shift zero. Choose minimizing indices for $S,T$; by exchanging the two sets if necessary, the index for $S$ is the later one. Apply the displayed inequality to these minimizing terms with their shifts. Their sum is at least the sum of the two minima at $S\cap T$ and $S\cup T$. Thus $p_*$ is submodular and satisfies the matroid rank axioms. This is a shifted rank-envelope construction related to the two-rank Higgs lift.
+\end{proof}
+
+\begin{lemma}[Scalar partition comparison]\label{lem:scalar}
+Let $r$ be a matroid rank on disjoint $A,B,C$, with $C$ sampled by opposite pairs. If integers $\alpha\le\beta$ satisfy $r(A+B+C)\ge\alpha+\beta-1$, then
+\begin{align*}
+ &\Prb(r(A+Z)\ge\alpha,\ r(B+C\setminus Z)\ge\beta)\\
+ &\hspace{12mm}\ge\Prb(r(A+B+Z)\ge\alpha,\ r(C\setminus Z)\ge\beta).
+\end{align*}
+In this notation $B+C\setminus Z$ means $B\cup(C\setminus Z)$.
+\end{lemma}
+\begin{proof}
+For $\alpha\le0$ this is pointwise. Otherwise subadditivity and the total-rank bound exclude simultaneous failure of the two tests in either model. Put $P_t(D)=\Prb(r(D+Z)<t)$. Complement symmetry shows that the desired difference equals
+\begin{equation}\label{eq:scalar-gap}
+ P_\beta(\varnothing)-P_\beta(B)-P_\alpha(A)+P_\alpha(A+B).
+\end{equation}
+We prove nonnegativity of this expression by conditioning on random elements that are neither loops nor coloops of the current rank. For a removed element not chosen, delete it; for a chosen element, contract it and reduce both thresholds by one. These identities apply to each of the four terms, including after the law ceases to be complement symmetric. Only the initial derivation of \eqref{eq:scalar-gap} uses complement symmetry; thereafter we condition that expression, not the original success events. If $p$ chosen elements have been contracted in a branch, the current total rank is at least $\alpha+\beta-1+p$, where $\alpha,\beta$ now denote the current thresholds. Indeed deleting a noncoloop loses no total rank; contracting a nonloop loses one, but the sum of thresholds loses two. Stop with a nonnegative gap if $\alpha\le0$: the last two probabilities in \eqref{eq:scalar-gap} vanish and the first difference is nonnegative by monotonicity, even for the conditional law. Otherwise continue until all remaining random elements are loops or coloops. Conditioning a complete pair's first removed member forces its partner; the other unexposed pairs remain independent and fair.
+
+At a terminal branch let $c$ count the remaining random coloops and let $N$ count the chosen ones. Write $a=r(A),e=r(B),f=r(A+B)\le a+e$ for the current ranks. Then the total rank is $c+f$. The variable $N$ is an integer translate of a fair binomial: a pair of coloops contributes one; a mixed loop--coloop pair contributes a fair bit; forced choices contribute constants. Let $u_0,v_0$ count respectively the forced chosen and forced unchosen remaining coloops. The center of symmetry of $N$ is $\mu=(c+u_0-v_0)/2$. Every forced unchosen remaining coloop has a distinct previously contracted partner, so $v_0\le p$. Consequently $2\mu\ge c-p$.
+
+Expression \eqref{eq:scalar-gap} is at least
+\begin{equation}\label{eq:interval-gap}
+ \Prb(\beta-e\le N\le\beta-1)-\Prb(\alpha-a-e\le N\le\alpha-a-1),
+\end{equation}
+since $r(A+B)\le a+e$. The two intervals have equal length and the first lies to the right of the second. If $e=0$ both are empty. Otherwise reflection $z\mapsto M-z$, with $M=\alpha+\beta-a-e-1$, exchanges their exclusive parts. The maintained rank bound implies $M\le c-p\le2\mu$. For an integer $z$ in the exclusive part of the left interval, its reflected point $z'$ is to its right, and $(z+z')/2=M/2\le\mu$. Hence $|z'-\mu|\le|z-\mu|$. A translated fair binomial, extended by zero outside its support, is symmetric and unimodal, so its mass at $z'$ is no smaller. This includes the degenerate binomial. Thus \eqref{eq:interval-gap} is nonnegative. Averaging the terminal branches proves the lemma.
+\end{proof}
+
+\begin{lemma}[Joint successes]\label{lem:joint}
+Under the hypotheses of Theorem~\ref{thm:abstract}, for every index set $D$,
+\[
+ \Prb(I_i=1\ \forall i\in D)\ge\Prb(I'_i=1\ \forall i\in D).
+\]
+\end{lemma}
+\begin{proof}
+The empty set is immediate. Restrict to the chosen indices and contract the common set $J$, subtracting $q_i(J)$ from $h_i$ and $k_i$. Recompute $H,g$ after this operation; they can only decrease, so \eqref{eq:slack} is preserved. Nonpositive heights give constant-one events. If $H\le\delta$, each first test is automatic and the result holds pointwise. Otherwise use Lemma~\ref{lem:envelope} with shifts $H-h_i$. For the resulting rank $r_*$, joint success is exactly the two tests with thresholds $\alpha=H-\delta$ and $\beta=H$. The free-rank term introduces no extra requirement because some test has height $H$. Every shifted total rank is at least $H+g-1$, and the ground-set cardinality is at least this large by a highest-height test. Thus $r_*(\Omega)\ge\alpha+\beta-1$. Apply Lemma~\ref{lem:scalar}.
+\end{proof}
+
+\subsection{A completion pool for simultaneous constraints}
+\begin{lemma}[Completion and layer injection]\label{lem:pool}
+Fix a finite set $E$ and integers $s,\ell$. For each member $S$ of a family of $s$-subsets of $E$, let $p_i$ be persistent matroid ranks on $E\setminus S$ with positive integer demands $d_i$. All these data may depend on $S$. Put $D=\max_i d_i$ (zero for an empty family). Suppose for every $S$
+\begin{equation}\label{eq:pool-condition}
+ s+D\le\ell\le |E|-s,\qquad p_i(E\setminus S)\ge s+d_i\quad\text{for all specified }i.
+\end{equation}
+There is an injective assignment $S\mapsto T$ of $\ell$-subsets with $S\subseteq T$ and $p_i(T\setminus S)\ge d_i$ for all its specified constraints.
+\end{lemma}
+\begin{proof}
+For a fixed $S$ apply Lemma~\ref{lem:envelope} to shifts $D-d_i$. The resulting rank on $E\setminus S$ is at least $s+D$ on its entire ground set, using \eqref{eq:pool-condition}; for no constraints take the free rank. Choose an independent set $P$ of size $s+D$ and extend it as a set, not necessarily independently, to a pool $W\subseteq E\setminus S$ of size $\ell$. Any $(\ell-s)$-subset of $W$ contains at least $D$ elements of $P$. Such a $D$-subset has envelope rank $D$, and hence rank at least $d_i$ in every specified $p_i$. Therefore each of the $\binom\ell s$ choices of an $(\ell-s)$-subset of $W$ completes $S$ to a legal $T$.
+
+In the bipartite graph of legal completions the degree on the source side is at least $\binom\ell s$ and on the target side at most that number, since a target contains exactly $\binom\ell s$ subsets of size $s$. Counting edges from any source subfamily proves Hall's condition. A matching saturating the source family gives the injection.
+\end{proof}
+
+\section{Induction and the terminal structure}
+We prove Theorem~\ref{thm:abstract} by induction on the sum of the number of pairs and the number of event coordinates. The case of no coordinates is immediate. Normalize by contracting $J$ and adjusting heights and total ranks as in Lemma~\ref{lem:joint}. Remove constant-one events; the induced function of the remaining coordinates is increasing supermodular, and a reduction in the number of coordinates invokes induction. If $H\le\delta$, compare pointwise. If there are no pairs after normalization, every positive compressed event is false because $Y'=\varnothing$. Thus assume $J=\varnothing$, all heights positive, $g\ge1$ and at least one pair.
+
+\subsection{The four-term recursion}
+A failure of the first test at index $i$ implies that the other side has rank at least $H$: indeed the failing rank is at most $h_i-\delta-1$, and the sum of the two ranks is at least $k_i$. A failure of the second test similarly forces the first side's rank to be at least $g$. By monotonicity of ranks across the chain, no orientation can have first-test failure at any index and second-test failure at any (possibly different) index. For example a first failure at $i$ excludes second failures at $j\ge i$, and the reverse implication excludes second failures at $j<i$. The same reasoning holds after compression.
+
+Fix an increasing supermodular $F$ on the Boolean cube and put $G(v)=F(\mathbf1)-F(\mathbf1-v)$. This is increasing and $G(0)=0$. Denote the first-test failure vectors with random set $Z$ by $P,P'$ (fixed parts $A,A+B$), and the second-test failure vectors, also using $Z$ in place of its complement, by $Q,Q'$ (fixed parts $B,\varnothing$). Mutual exclusion of the two side failures and complement symmetry give the exact identity
+\begin{equation}\label{eq:gap}
+ \E F(I)-\E F(I')=\E\big[G(P')+G(Q')-G(P)-G(Q)\big].
+\end{equation}
+For a particular pair $\{a,b_0\}$, condition the right side of \eqref{eq:gap} on choosing $a$. Contract $a$ in every rank, delete $b_0$, and set $\tilde h_i=h_i-q_i(a)$ and $\tilde k_i=k_i-q_i(a)-\lambda_i(b_0)$, where
+\[
+ \lambda_i(b_0)=k_i-q_i(\Omega-b_0)\in\{0,1\}.
+\]
+All four vectors in the conditional expression are exactly the corresponding failure vectors for the minor ranks and adjusted thresholds. This uses the same $Z$ in all four terms, not a conditional identity for the original two-side success vectors. The remaining pairs are again independent fair pairs. Recompute $\tilde H,\tilde g$. If $\tilde H\le\delta$, the first failure vectors vanish, and the difference is nonnegative by $Q'\ge Q$. Otherwise the branch has the required slack precisely when, at the retained positive heights,
+\begin{equation}\label{eq:legal}
+ k_i-\lambda_i(b_0)\ge h_i+\tilde g-1.
+\end{equation}
+In particular a branch is legal if the deleted element is not a coloop at any index with $k_i=h_i+g-1$ (a tight index), or if the chosen element is a nonloop at every height-$H$ index, which ensures $\tilde H\le H-1$. Constant coordinates can be fixed to one in the child success vectors, equivalently to zero in the failure vectors, so deleting them preserves the four-term identity. Whenever both branches of a pair are legal, apply induction (or the direct comparison above) in each branch of \eqref{eq:gap} and average. The number of pairs is reduced.
+
+\subsection{Removal of a coordinate by its marginal}
+We record how a coordinate $v$ can be removed. Write
+\begin{equation}\label{eq:gate}
+ F(I)=F_0(I_{-v})+I_v\Delta(I_{-v}),
+\end{equation}
+where $F_0$ is increasing supermodular, and $\Delta$ is nonnegative and increasing by the defining properties of $F$. No supermodularity of $\Delta$ is required. The $F_0$ term is handled by induction, since deleting a coordinate can only reduce $H$.
+
+If the compressed states $I'_{-v}$ on $I'_v=1$ form a chain, list the distinct states $z_1\le\cdots\le z_a$ and set $c_j=\Delta(z_j)$, $c_0=0$. The function
+\[
+ I_v\sum_{j=1}^a(c_j-c_{j-1})\ind\{I_{-v}\ge z_j\}
+\]
+agrees with the second term of \eqref{eq:gate} on compressed states, and is bounded above by it on original states. Each summand is a nonnegative multiple of a joint-success indicator. Lemma~\ref{lem:joint} therefore compares the marginal terms. This also covers the empty compressed success set. More generally, if there is an injection from compressed $v$-success orientations to original $v$-success orientations such that the full original vector dominates the corresponding compressed vector, the marginal terms compare directly, by monotonicity, nonnegativity and the equal masses of all orientations. Such a restricted injection is enough; no coupling of the entire distributions is needed.
+
+\subsection{When no pair can be removed}
+If the two-branch recursion cannot be applied, every pair contains an element that is a coloop at some tight index; otherwise both deletions would be legal. There is therefore a last tight index $t$. In each pair designate a member $c_j$ that is a coloop at $t$ and thereafter, with remaining partner $f_j$ ($1\le j\le m$). Let $E=\{c_1,\ldots,c_m\}$ and denote the orientation by $S\subseteq E$, the designated elements assigned to $X$. The complementary partners go to $X$, and all other random elements to $Y$.
+
+For either model, the one-side implication
+\begin{equation}\label{eq:early}
+ q_t(V)\ge h_t-\eta\quad\Longrightarrow\quad q_i(V)\ge h_i-\eta\quad(i\le t)
+\end{equation}
+holds for $\eta=\delta$ or $0$ and the relevant side $V$: by \eqref{eq:growth} the rank at $i$ is at least $h_t-\eta-(k_t-k_i)=k_i-g+1-\eta\ge h_i-\eta$. Thus $t$-success forces all earlier successes; it also forces later successes of height at most $h_t$ by monotonicity. If $h_t\ge H-1$, the only remaining tests have height $H$ and lie after $t$. Their indicators form a monotone sequence at each orientation, hence the compressed support conditional on $t$-success is a chain. The preceding marginal argument removes $t$.
+
+We may now assume $h_t\le H-2$. A highest-height index cannot be at or before $t$, because its total rank would be at least $H+g-1>k_t=h_t+g-1$, contrary to \eqref{eq:growth}. Let $u>t$ be the first height-$H$ index. If $f_j$ were a nonloop at $u$, then both members of its pair would be nonloops at every highest-height index, since $c_j$ is a coloop there. Both branches of \eqref{eq:legal} would be legal, a contradiction. Persistence then gives the terminal structure
+\begin{equation}\label{eq:terminal}
+ c_j\text{ is a coloop for }i\ge t,\qquad f_j\text{ is a loop for }i\le u.
+\end{equation}
+It remains to remove the coordinate $u$ in this configuration.
+
+\section{An injection on the highest success set}
+For $t\le i\le u$, put $a_i=q_i(A)$, $e_i=q_i(B)$, $r_i=q_i(A+B)$, and let $s=|S|$. By \eqref{eq:terminal}, the ranks at these indices are
+\begin{equation}\label{eq:modular}
+ q_i(X)=a_i+s,\quad q_i(Y)=e_i+m-s,\quad q_i(X')=r_i+s,\quad q_i(Y')=m-s,\quad k_i=r_i+m.
+\end{equation}
+Write $w=m-H$. If $w<0$ the compressed $u$-success set is empty. Otherwise its layers are exactly those with
+\begin{equation}\label{eq:source}
+ \max(0,g-r_u)\le s\le w.
+\end{equation}
+If this interval is empty we are again done. Tightness of $t$ and $h_t\le H-2$ give
+\begin{equation}\label{eq:budget}
+ r_t=h_t+g-1-m\le g-w-3.
+\end{equation}
+Let $\rho=r_t-a_t$ and $\tau=r_t-e_t$. Submodularity gives
+\begin{equation}\label{eq:costs}
+ 0\le\rho\le e_t,\quad 0\le\tau\le a_t,\quad \rho+\tau\le r_t.
+\end{equation}
+At every index $i\le t$, adding $B$ to any set containing $A$ increases the rank by at most $\rho$, and adding $A$ to any set containing $B$ increases it by at most $\tau$. This follows by summing persistence and using diminishing returns. The original $t$-success layers are the integer interval
+\begin{equation}\label{eq:central}
+ [L_t,U_t]=[w+\rho+1,\ g-1-\tau].
+\end{equation}
+To check this formula substitute $h_t=m+r_t-g+1$ in the two original tests in \eqref{eq:modular}. Its width is at least one by \eqref{eq:budget}--\eqref{eq:costs}.
+
+\subsection{Assignment of distinct target layers}
+For each source layer $s$ in \eqref{eq:source}, define
+\[
+ K_s=\{i:t\le i\le u,\ h_i-\delta-r_i\le s\}.
+\]
+Since $s\le w$, the compressed second-side tests all pass on this segment. Thus $K_s$ is exactly the compressed success set of indices on the segment, and $u\in K_s$. For any target orientation of cardinality $\ell$ it suffices to require
+\begin{equation}\label{eq:interval}
+ L(s)\le\ell\le U(s),\qquad
+ L(s)=\max_{i\in K_s}(h_i-\delta-a_i),\quad U(s)=\min_{j\in K_s}(m-h_j+e_j).
+\end{equation}
+For $i,j\in K_s$, put $k=\min(i,j)$. By monotonicity and subadditivity,
+\[
+ a_i+e_j\ge a_k+e_k\ge r_k\ge h_k-\delta-s.
+\]
+Subtracting the lower endpoint for $i$ from the upper endpoint for $j$ gives at least $m-h_{\max(i,j)}-s\ge w-s$. In addition $e_j\ge e_t\ge\rho$ and $a_i\ge a_t\ge\tau$. Consequently
+\begin{equation}\label{eq:width}
+ U(s)-L(s)\ge w-s,\qquad U(s)\ge w+\rho,\qquad L(s)\le g-\tau.
+\end{equation}
+We restrict the target interval further to
+\begin{equation}\label{eq:buffer}
+ J_s=[L(s),U(s)]\cap[s+\rho,\ m-s-\tau-\delta].
+\end{equation}
+The four upper-minus-lower differences are bounded separately:
+\begin{align*}
+ U(s)-L(s)&\ge w-s,\\
+ U(s)-(s+\rho)&\ge w-s,\\
+ (m-s-\tau-\delta)-L(s)&\ge w-s,\\
+ (m-s-\tau-\delta)-(s+\rho)&=g+w-2s-\rho-\tau\ge w-s.
+\end{align*}
+The first two use \eqref{eq:width}; the third uses $L(s)\le g-\tau$ and $m=g+\delta+w$; the fourth uses $\rho+\tau\le g-w-3$ and $s\le w$. Thus the minimum upper endpoint minus the maximum lower endpoint is at least $w-s$. Thus $J_s$ has at least $w-s+1$ integers. In descending order of $s$ assign an unused integer $\ell_s\in J_s$: at most $w-s$ have already been assigned. This gives distinct target layers with
+\begin{equation}\label{eq:target}
+ s+\rho\le\ell_s\le m-s-\tau-\delta,\qquad \ell_s\in[L(s),U(s)].
+\end{equation}
+In particular $s\le\ell_s\le m-s$. The proof does not require any prescribed monotone order of the target layers.
+
+\subsection{Injective assignment inside each layer}
+Fix $s$ in \eqref{eq:source} and write $\ell=\ell_s$. Every target $T\subseteq E$ with $|T|=\ell$ preserves all successes in $K_s$, by \eqref{eq:interval} and \eqref{eq:modular}. In particular the original $u$-event succeeds. Since $h_u=H$, this implies all later events succeed by rank monotonicity. Only earlier events at $i<t$ remain to be preserved. We treat three cases.
+
+\paragraph{Central layers: $L_t\le\ell\le U_t$.}
+All early events succeed in the original model by \eqref{eq:central} and \eqref{eq:early}. As $s\le\ell\le m-s$, symmetry and unimodality of binomial coefficients give $\binom m\ell\ge\binom ms$. An arbitrary injection from the source layer to the target layer therefore suffices.
+
+\paragraph{Left layers: $\ell<L_t$.}
+The second test at $t$ succeeds, because $\ell<L_t\le U_t$. Hence by \eqref{eq:early} all earlier second-side tests succeed. For each source $S$ retain its successful compressed indices $i<t$, and put
+\[
+ d_i=(h_i-\delta-q_i(A+S))_+.
+\]
+Since partners are loops here, compressed success implies $q_i(A+B+S)\ge h_i-\delta$. The transfer bound yields $d_i\le\rho$. Ignore zero demands, and define persistent minor ranks on $E\setminus S$ by
+\[
+ p_i(V)=q_i(A+S+V)-q_i(A+S).
+\]
+All partners are loops at these indices, so $k_i=q_i(A+B+E)$, and $q_i(A+E)\ge k_i-\rho$. For every positive demand,
+\begin{align*}
+ p_i(E\setminus S)&\ge k_i-\rho-q_i(A+S)\\
+ &\ge d_i+H-1-\rho\ge d_i+s.
+\end{align*}
+The last inequality follows from $\rho\le r_t\le g-w-3$, which gives $H-1-\rho\ge w+\delta+2\ge s$. The cardinality bounds in \eqref{eq:target} give $s+\max_i d_i\le\ell\le m-s$. Lemma~\ref{lem:pool} gives distinct completions $T\supseteq S$ in the target layer meeting every specified first-side test. The second-side tests already succeed, so all required early coordinates are preserved.
+
+\paragraph{Right layers: $\ell>U_t$.}
+Now all earlier first-side tests succeed by \eqref{eq:early}. We assign the set $W=E\setminus T$ of designated elements going to the original second side, with size $\ell'=m-\ell$, by a completion containing $S$. For each early compressed success define
+\[
+ d_i=(h_i-q_i(B+S))_+\le\tau+\delta.
+\]
+The bound follows from $q_i(A+B+S)\ge h_i-\delta$ and the transfer bound $\tau$, even if $h_i-\delta$ is nonpositive. Contract $B+S$ and restrict to $E\setminus S$ to obtain $p_i$. Since $q_i(B+E)\ge k_i-\tau$, for each positive demand,
+\[
+ p_i(E\setminus S)\ge k_i-\tau-q_i(B+S)\ge d_i+g-1-\tau\ge d_i+s.
+\]
+Here $g-1-\tau\ge w+2\ge s$ by \eqref{eq:budget}. Also \eqref{eq:target} gives $s+\tau+\delta\le\ell'\le m-s$. Apply Lemma~\ref{lem:pool} to obtain distinct $W\supseteq S$, and use $T=E\setminus W$. This preserves the specified second-side tests, and the first-side tests were automatic. The extra $\delta$ in this case is essential for unequal capacities.
+
+\subsection{End of induction}
+In all cases there is an injection from the source layer $s$ into the original target layer $\ell_s$ such that $I(T)\ge I'(S)$ coordinatewise. The targets of different source layers are disjoint because the $\ell_s$ are distinct. Combining the injections gives
+\[
+ \Phi:\{S:I'_u(S)=1\}\longrightarrow\{T:I_u(T)=1\},\qquad I(\Phi(S))\ge I'(S),
+\]
+with $\Phi$ injective. The marginal argument \eqref{eq:gate} removes $u$. Induction handles the smaller coordinate set. This proves Theorem~\ref{thm:abstract} for every parameter in \eqref{eq:slack}, with no finite classification or numerical certificate.
+
+\section{From residual matroids to the matching process}
+Let $T_0$ be the transversal matroid on $U$ of the fixed old resources, obtained by replacing each resource by its capacity-many slots. For a prefix $U_i$, put $r_i^0=\rk_{T_0}(U_i)$. The residual rank on $\Omega$ is
+\begin{equation}\label{eq:residual}
+ q_i(D)=|D\cap U_i|+\rk_{T_0}(U_i\setminus D)-r_i^0.
+\end{equation}
+This is the rank of $(T_0|U_i)^*$, extended by loops outside $U_i$ and restricted to $\Omega$. Equivalently it is the contraction of $T_0^*$ by $U\setminus U_i$, with those contracted elements reintroduced as loops. When $i\le j$, the earlier contraction base contains the later one; for an element in $U_i$, diminishing returns gives \eqref{eq:persist}. An element outside $U_i$ has zero earlier increment, which covers the remaining case.
+
+For completeness the maximum matching formula is
+\begin{equation}\label{eq:matching}
+ R_i=r_i^0+\min\{b+d,d+q_i(X),b+q_i(Y),q_i(\Omega)\}.
+\end{equation}
+Indeed in a slot-side matching system with demand set $U_i$, the rank of all old slots together with virtual singleton slots for $D$ equals $|D\cap U_i|+\rk_{T_0}(U_i\setminus D)$: match the latter demands with the old slots and use singletons for $D\cap U_i$; the opposite inequality is immediate from counting demands inside and outside $D$. For any slot set $K$, the maximum matching equals $\min_{L\subseteq K}(|K\setminus L|+|N(L)|)$ by the bipartite matching min--max formula. For the system of old slots and $b$ identical $X$-slots and $d$ identical $Y$-slots, a minimizing $L$ may include either every slot of a new group or none: adding a missing slot to an already represented group does not enlarge its neighborhood. If the union of included new neighborhoods is $D$, minimizing over old slots yields $|D\cap U_i|+\rk_{T_0}(U_i\setminus D)$ by the same min--max formula on the old graph with demands outside $D$. Accounting for the excluded new slots gives the four terms in \eqref{eq:matching}, since $X+Y=\Omega$. The same argument applies after compression.
+
+For a threshold $R_i\ge r_i^0+s$, if $s>b+d$ or $s>k_i=q_i(\Omega)$ it is impossible in both models, whereas if $s\le b$ and $s\le k_i$ it is automatic in both. It therefore suffices to retain thresholds with $b<s\le b+d$ and $k_i\ge s$; retaining a further constant event in this range causes no problem. With $h_i=s-b$, $\delta=d-b$, the threshold is exactly \eqref{eq:event}. For any collection of nonconstant thresholds, ordered by prefix and allowing repetitions, $H\le d$, $g=H-\delta\le b$, and $k_i\ge h_i+b\ge h_i+g-1$. Theorem~\ref{thm:abstract} applies. Constants can be inserted again, as restriction of an increasing supermodular function to fixed coordinates preserves both properties.
+
+To lift the Boolean comparison to integer vectors, for each prefix use the integer box from $r_i^0$ to $r_i^0+\min(b+d,k_i)$ and encode its coordinates by all consecutive level indicators above $r_i^0$. Apply the Boolean theorem to the retained levels and reinsert the deterministic levels. On arbitrary Boolean strings define a coordinate as $r_i^0$ plus the initial run length of ones. This map is increasing, preserves coordinatewise meets, and sends joins to vectors at least the join of the images. Therefore composing an increasing supermodular function on the integer box with the map gives an increasing supermodular function on the Boolean cube: use supermodularity at the two images and monotonicity at the image of the join. The map recovers the original rank on valid encodings. This establishes the desired rank-vector order.
+
+Finally, averaging over fixed-data pairings preserves every expectation inequality. On a set of size $2m$, every $m$-subset is compatible with precisely $m!$ perfect pairings, so a uniformly chosen pairing followed by independent fair orientations yields the uniform half-subset law. Independent fair choices on an arbitrary $C$ arise by giving each member a private virtual loop partner at all indices; this is a harmless extension of the abstract ranks and leaves every event unchanged. For nonnegative weights sorted as $w_1\ge\cdots\ge w_N\ge0$, use the prefixes in this order. The matchable demands form a transversal matroid, so the greedy formula gives $W=\sum_{i=1}^N(w_i-w_{i+1})R_i$ ($w_{N+1}=0$). For an increasing convex $\phi$, the composition of $\phi$ with this nonnegative linear combination is increasing supermodular: convexity makes an increment by any fixed nonnegative amount nondecreasing in the base. Thus the rank order implies $W'\icx W$. Theorem~\ref{thm:main} follows.
+
+\begin{corollary}[Uniform row sampling and compression iteration]
+Fix a feasible vector of retained row counts, or draw this vector from the same joint distribution in both graphs. Conditional on these counts, each demand independently retains a uniformly chosen subset of its original neighborhood of the prescribed size. Moving all exclusive neighbors of a larger-capacity resource to a no-larger-capacity resource, while preserving row degrees, decreases the prefix rank process in increasing supermodular order. With resources $V=\{1,\ldots,|V|\}$ ordered by nondecreasing capacity, the graph in which every demand is adjacent to the first resources in that order, up to its prescribed degree, is extremal for this comparison.
+\end{corollary}
+\begin{proof}
+For a single switch, condition on the retained counts and all realized edges outside the two resources. The row degrees are unchanged, and the retained-count vector has the same law by assumption. Given these counts, the per-row bijection between original neighborhoods fixes every neighbor outside the switched pair and sends any exclusive transferred neighbor to the new resource. Hence the distributions of the conditioning data agree. Each ambiguous row that can choose either of the two resources and retains precisely one makes a fair independent choice, also after this conditioning. Rows retaining both or making a deterministic single choice enter the fixed sets of \eqref{eq:model}. Apply Theorem~\ref{thm:main} and average. Repeated switching from a later resource to an earlier one increases the integer potential $\sum_v (|V|-v)|N(v)|$ whenever a switch changes the graph. At termination the neighbor set of every later resource is contained in that of every earlier resource. This is precisely the stated graph. Transitivity of the order proves the claim. In the common-palette model of \cite{KK23}, condition on the sizes of the intersections of the sampled lists with the original neighborhoods; their joint law depends only on the row degrees, and given the sizes the retained subsets are independent and uniform. Thus the same corollary applies. No such iteration is inferred for arbitrary dependent row laws.
+\end{proof}
+
+\section{Scope and an obstruction to a simpler proof}
+The injection proved above is restricted to success of one highest-height test at a particular terminal configuration. It must not be interpreted as a coupling of the whole rank vectors. For example take $b=d=2$, three public demands of weight two independently choosing one of the two resources, and two demands of weight one, one fixed at each resource before compression and both at $x$ after compression. As the number of public demands choosing $x$ runs from zero to three, the optimum weights before are $5,7,7,5$ and after are $6,7,6,4$, with multiplicities $1,3,3,1$. The tail at weight six increases from $6/8$ to $7/8$; adding a zero-weight opposite partner for each public demand realizes the example under paired sampling. Thus the usual stochastic order of weighted values (and hence the coordinatewise stochastic order of rank vectors) is not asserted.
+
+More generally, for $2\le b\le d$, use $d+1$ public demands of weight two and the two fixed weight-one demands just described, at the target weight $2(d+1)$. If all public demands can be matched, both models pass the target. If fewer than $d$ can be matched, both fail. When exactly $d$ can be matched, passing requires both low-weight demands without decreasing the number of matched public demands. At least one resource is overloaded by the public demands, so the original model fails. The compressed model can pass in this case precisely when every public demand selects $y$, leaving space for both low-weight demands at $x$. This assignment has strictly positive probability under fair bits and under paired sampling with private zero-weight partners. It also has positive probability under uniform half sampling on the public demands and their $d+1$ zero-weight partners (the partners all select $x$). This gives a usual-order obstruction for every smaller capacity at least two.
+
+An additional obstruction motivates using partial successes. Take no old resources, $b=d=16$, $m=30$ pairs, and two prefixes. At the first prefix all designated $c_j$ but none of the partners or $A,B$ appear, and take height $14$. At the next prefix include also $15$ demands from each of $A,B$, still no partners, and take height $16$. All ranks on present elements are free. The original simultaneous success layers are $14,15,16$, whereas compressed highest-event success layers are $0,\ldots,14$. Their respective counts are
+\[
+ \sum_{j=14}^{16}\binom{30}{j}=445962870
+ <459312152=\sum_{j=0}^{14}\binom{30}{j}.
+\]
+So the entire compressed highest success set need not inject into the original all-success set. The layer construction instead preserves exactly the coordinates needed for each orientation.
+
+The proof uses a fixed-data pair law, or a mixture of such laws. It does not establish a conditional pair-mixture representation for general dependent sampling. In particular a full increasing-supermodular comparison under an arbitrary complement-symmetric strongly Rayleigh law is not claimed (for the class of strongly Rayleigh laws see \cite{BBL}). Ordinary vertex weights are different from arbitrary edge weights. The theorem requires neither computation nor representability of the rank chain.
+
+\begin{thebibliography}{9}
+\bibitem{KK23} J. Kahn and C. Kenney, \emph{Asymptotics for palette sparsification}, arXiv:2306.00171v1 (2023), \url{https://arxiv.org/abs/2306.00171v1}.
+\bibitem{KK} J. Kahn and C. Kenney, \emph{Asymptotics for palette sparsification from variable lists}, arXiv:2407.07928, version 2 (2025), \url{https://arxiv.org/abs/2407.07928}.
+\bibitem{KenneyThesis} C. Kenney, \emph{Random List Coloring}, doctoral dissertation, Rutgers, The State University of New Jersey (2024), as listed in reference [15] of \cite{KK}.
+\bibitem{Oxley} J. Oxley, \emph{Matroid Theory}, 2nd ed., Oxford University Press, 2011.
+\bibitem{BCN} J. E. Bonin, C. Chun and S. D. Noble, \emph{Delta-matroids as subsystems of sequences of Higgs lifts}, Adv. Appl. Math. \textbf{126} (2021), 101910, \url{https://doi.org/10.1016/j.aam.2019.04.007}.
+\bibitem{MS} M. Meyer and B. Strulovici, \emph{The supermodular stochastic ordering}, CEPR Discussion Paper 9486 (2013, revised 2019), \url{https://cepr.org/publications/dp9486}.
+\bibitem{BBL} J. Borcea, P. Br\"and\'en and T. M. Liggett, \emph{Negative dependence and the geometry of polynomials}, Journal of the American Mathematical Society 22 (2009), 521--567.
+\end{thebibliography}
+\end{document}
